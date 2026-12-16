@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio & Sample Work | Niño France Peralta</title>
+<meta name="description" content="Reels, AI-generated reels, social graphics and skills showcase by Niño France Peralta, AI-powered social media manager.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23111'/><text x='16' y='22' font-size='17' font-family='Arial' font-weight='700' fill='%23fff' text-anchor='middle'>N</text></svg>">
+<link rel="preload" href="fonts/outfit-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<style>
+.p-hero{padding:70px 56px 56px;text-align:center}
+.p-hero h1{font-size:clamp(46px,7vw,104px);color:#222}
+.p-hero p{max-width:620px;margin:22px auto 30px;color:#555;font-size:17px;line-height:1.6}
+.jump{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:8px;border-radius:999px;background:#fff}
+.jump a{padding:10px 20px;border-radius:999px;font-size:14.5px;font-weight:500;transition:background .25s,color .25s}
+.jump a:hover{background:#141414;color:#fff}
+.sec{padding:60px 56px}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+.sec-h h2{font-size:clamp(40px,5vw,74px);color:#2b2b2b}
+.sec-h p{max-width:380px;color:#666;font-size:15px;line-height:1.6}
+.dk-sec{background:#141414}
+.dk-sec .sec-h h2{color:#f0f0f0}.dk-sec .sec-h p{color:#9a9a9a}
+.phones{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
+.phones.ai{grid-template-columns:repeat(4,1fr)}
+.phone{position:relative;aspect-ratio:9/16;border-radius:30px;border:6px solid #111;background:#111;overflow:hidden;cursor:pointer;padding:0;box-shadow:0 18px 40px rgba(0,0,0,.18);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.dk-sec .phone{border-color:#2c2c2c}
+.phone img,.phone video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phone video{opacity:0;transition:opacity .3s}
+.phone.hov video{opacity:1}
+.phone:hover{transform:translateY(-10px) rotate(-1deg);box-shadow:0 34px 60px rgba(0,0,0,.3)}
+.phone .play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,255,255,.88);display:grid;place-items:center;transition:transform .35s,opacity .3s}
+.phone .play svg{width:24px;height:24px;fill:#111;margin-left:3px}
+.phone:hover .play{transform:scale(1.12);opacity:.0}
+.phone::after{content:"";position:absolute;top:8px;left:50%;width:34%;height:16px;margin-left:-17%;border-radius:999px;background:#111;opacity:.85}
+.masonry{columns:5;column-gap:16px}
+.gx{break-inside:avoid;margin:0 0 16px;border-radius:16px;overflow:hidden;cursor:zoom-in;background:#fff;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.gx img{width:100%;display:block;transition:transform .6s}
+.gx:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.16)}
+.gx:hover img{transform:scale(1.04)}
+.banners{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+.banners .gx{margin:0}
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.sk{display:grid;grid-template-columns:.9fr 1.1fr;border-radius:30px;overflow:hidden;background:#fff;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;min-height:280px}
+.sk:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(0,0,0,.14)}
+.sk-img{background:#dcdcdc;overflow:hidden;position:relative}
+.sk-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .7s}
+.sk:hover .sk-img img{transform:scale(1.06)}
+.sk-body{padding:28px 28px 26px;display:flex;flex-direction:column}
+.sk .lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#888}
+.sk h3{font-family:Outfit;font-weight:500;font-size:26px;line-height:1.1;margin:10px 0 10px}
+.sk p{font-size:14.5px;color:#555;line-height:1.55}
+.sk .go{margin-top:auto;padding-top:18px;font-weight:600;font-size:14px}
+.sk .go span{display:inline-block;transition:transform .35s}
+.sk:hover .go span{transform:translateX(6px)}
+.vm{position:fixed;inset:0;background:rgba(8,8,8,.92);display:none;place-items:center;z-index:100;padding:24px}
+.vm.on{display:grid}
+.vm video{max-height:88vh;max-width:100%;border-radius:22px;background:#000}
+.vm .x{position:absolute;top:20px;right:24px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer}
+.lb{position:fixed;inset:0;background:rgba(10,10,10,.9);display:none;place-items:center;z-index:100;padding:30px;cursor:zoom-out}
+.lb.on{display:grid}.lb img{max-width:min(1100px,100%);max-height:88vh;border-radius:14px}
+@media(max-width:1100px){.phones{grid-template-columns:repeat(3,1fr)}.phones.ai{grid-template-columns:repeat(3,1fr)}.masonry{columns:3}}
+@media(max-width:980px){.p-hero,.sec{padding:40px 18px}.skills-grid{grid-template-columns:1fr}.sk{grid-template-columns:1fr}.sk-img{aspect-ratio:16/9}.banners{grid-template-columns:1fr}}
+@media(max-width:560px){.phones,.phones.ai{grid-template-columns:1fr 1fr;gap:14px}.masonry{columns:2;column-gap:10px}.gx{margin-bottom:10px}.phone{border-width:4px;border-radius:22px}}
+</style>
+</head><body>
+<header class="nav" id="nav">
+  <a class="logo" href="./">Niño Peralta<span></span></a>
+  <nav class="links" id="links">
+    <a href="./portfolio.html" class="on">Portfolio</a>
+    <a href="./#work">Case Studies</a>
+    <a href="./#ai">AI Workflow</a>
+    <a href="./#reviews">Reviews</a>
+    <a href="./#experience">Experience</a>
+    <a href="./#contact">Contact</a>
+  </nav>
+  <a class="btn btn-dark book" href="https://cal.com/ninovativesmm/15min" target="_blank" rel="noopener">Book a call</a>
+  <button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
+</header>
+<div class="shell">
+<section class="card p-hero">
+  <div class="chip rv"><svg class="spark" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>Sample work</div>
+  <h1 class="disp rv d1">Portfolio &amp;<br>Sample Work</h1>
+  <p class="rv d2">Reels I've edited, AI-generated reels, graphics, and the other skills I bring to a team. Hover a reel to preview it, tap to watch with sound.</p>
+  <div class="jump rv d3"><a href="#reels">Reels</a><a href="#ai-reels">AI Reels</a><a href="#graphics">Graphics</a><a href="#skills">Skills Showcase</a></div>
+</section>
+<section class="card sec" id="reels">
+  <div class="sec-h"><h2 class="disp rv">Reels</h2><p class="rv d1">Short-form edits for service businesses, clinics, coaches and my own brand: hook in the first 3 seconds, captions built for sound-off viewing.</p></div>
+  <div class="phones"><button class="phone rv" data-src="media/reels/reel-01.mp4" aria-label="Play reel"><img src="media/reels/reel-01.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button><button class="phone rv" data-src="media/reels/reel-02.mp4" aria-label="Play reel"><img src="media/reels/reel-02.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button><button class="phone rv" data-src="media/reels/reel-03.mp4" aria-label="Play reel"><img src="media/reels/reel-03.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button><button class="phone rv" data-src="media/reels/reel-04.mp4" aria-label="Play reel"><img src="media/reels/reel-04.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button><button class="phone rv" data-src="media/reels/reel-05.mp4" aria-label="Play reel"><img src="media/reels/reel-05.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button><button class="phone rv" data-src="media/reels/reel-06.mp4" aria-label="Play reel"><img src="media/reels/reel-06.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button><button class="phone rv" data-src="media/reels/reel-07.mp4" aria-label="Play reel"><img src="media/reels/reel-07.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button><button class="phone rv" data-src="media/reels/reel-08.mp4" aria-label="Play reel"><img src="media/reels/reel-08.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button><button class="phone rv" data-src="media/reels/reel-09.mp4" aria-label="Play reel"><img src="media/reels/reel-09.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button></div>
+</section>
+<section class="card sec dk-sec" id="ai-reels">
+  <div class="sec-h"><h2 class="disp rv">AI-Generated Reels</h2><p class="rv d1">Reels produced with AI tools in the workflow: AI visuals, AI-assisted scripting and editing, finished by hand.</p></div>
+  <div class="phones ai"><button class="phone rv" data-src="media/reels/ai-01.mp4" aria-label="Play reel"><img src="media/reels/ai-01.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button><button class="phone rv" data-src="media/reels/ai-02.mp4" aria-label="Play reel"><img src="media/reels/ai-02.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button><button class="phone rv" data-src="media/reels/ai-03.mp4" aria-label="Play reel"><img src="media/reels/ai-03.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button><button class="phone rv" data-src="media/reels/ai-04.mp4" aria-label="Play reel"><img src="media/reels/ai-04.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button><button class="phone rv" data-src="media/reels/ai-05.mp4" aria-label="Play reel"><img src="media/reels/ai-05.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button><button class="phone rv" data-src="media/reels/ai-06.mp4" aria-label="Play reel"><img src="media/reels/ai-06.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button><button class="phone rv" data-src="media/reels/ai-07.mp4" aria-label="Play reel"><img src="media/reels/ai-07.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button></div>
+</section>
+<section class="card sec" id="graphics">
+  <div class="sec-h"><h2 class="disp rv">Graphics</h2><p class="rv d1">Carousel covers, ads, product posts, emails and banners. Click any graphic to view it full size.</p></div>
+  <div class="masonry"><figure class="gx rv" data-zoom="media/graphics/g01.webp"><img src="media/graphics/g01.webp" alt="Social media graphic" loading="lazy"></figure><figure class="gx rv" data-zoom="media/graphics/g02.webp"><img src="media/graphics/g02.webp" alt="Social media graphic" loading="lazy"></figure><figure class="gx rv" data-zoom="media/graphics/g03.webp"><img src="media/graphics/g03.webp" alt="Social media graphic" loading="lazy"></figure><figure class="gx rv" data-zoom="media/graphics/g04.webp"><img src="media/graphics/g04.webp" alt="Social media graphic" loading="lazy"></figure><figure class="gx rv" data-zoom="media/graphics/g05.webp"><img src="media/graphics/g05.webp" alt="Social media graphic" loading="lazy"></figure><figure class="gx rv" data-zoom="media/graphics/g06.webp"><img src="media/graphics/g06.webp" alt="Social media graphic" loading="lazy"></figure><figure class="gx rv" data-zoom="media/graphics/g07.webp"><img src="media/graphics/g07.webp" alt="Social media graphic" loading="lazy"></figure><figure class="gx rv" data-zoom="media/graphics/g08.webp"><img src="media/graphics/g08.webp" alt="Social media graphic" loading="lazy"></figure><figure class="gx rv" data-zoom="media/graphics/g09.webp"><img src="media/graphics/g09.webp" alt="Social media graphic" loading="lazy"></figure><figure class="gx rv" data-zoom="media/graphics/g10.webp"><img src="media/graphics/g10.webp" alt="Social media graphic" loading="lazy"></figure><figure class="gx rv" data-zoom="media/graphics/g11.webp"><img src="media/graphics/g11.webp" alt="Social media graphic" loading="lazy"></figure><figure class="gx rv" data-zoom="media/graphics/g12.webp"><img src="media/graphics/g12.webp" alt="Social media graphic" loading="lazy"></figure><figure class="gx rv" data-zoom="media/graphics/g13.webp"><img src="media/graphics/g13.webp" alt="Social media graphic" loading="lazy"></figure><figure class="gx rv" data-zoom="media/graphics/g14.webp"><img src="media/graphics/g14.webp" alt="Social media graphic" loading="lazy"></figure><figure class="gx rv" data-zoom="media/graphics/g15.webp"><img src="media/graphics/g15.webp" alt="Social media graphic" loading="lazy"></figure><figure class="gx rv" data-zoom="media/graphics/g16.webp"><img src="media/graphics/g16.webp" alt="Social media graphic" loading="lazy"></figure><figure class="gx rv" data-zoom="media/graphics/g17.webp"><img src="media/graphics/g17.webp" alt="Social media graphic" loading="lazy"></figure><figure class="gx rv" data-zoom="media/graphics/g18.webp"><img src="media/graphics/g18.webp" alt="Social media graphic" loading="lazy"></figure><figure class="gx rv" data-zoom="media/graphics/g19.webp"><img src="media/graphics/g19.webp" alt="Social media graphic" loading="lazy"></figure><figure class="gx rv" data-zoom="media/graphics/g20.webp"><img src="media/graphics/g20.webp" alt="Social media graphic" loading="lazy"></figure><figure class="gx rv tall" data-zoom="media/graphics/g21.webp"><img src="media/graphics/g21.webp" alt="Social media graphic" loading="lazy"></figure><figure class="gx rv tall" data-zoom="media/graphics/g22.webp"><img src="media/graphics/g22.webp" alt="Social media graphic" loading="lazy"></figure></div>
+  <div class="banners"><figure class="gx rv wide" data-zoom="media/graphics/g23.webp"><img src="media/graphics/g23.webp" alt="Social media graphic" loading="lazy"></figure><figure class="gx rv wide" data-zoom="media/graphics/g24.webp"><img src="media/graphics/g24.webp" alt="Social media graphic" loading="lazy"></figure></div>
+</section>
+<section class="card sec" id="skills">
+  <div class="sec-h"><h2 class="disp rv">Skills Showcase</h2><p class="rv d1">Beyond content: documented work in local SEO, funnels and automation, web design and lead generation.</p></div>
+  <div class="skills-grid"><a class="sk rv" href="skills/instagram-lead-generation.html"><div class="sk-img"><img src="media/skills/leadgen-01.webp" alt=""></div><div class="sk-body"><span class="lbl">Sales &amp; lead generation</span><h3>Instagram Lead Generation</h3><p>Daily, structured Instagram outreach that turned cold profiles into booked appointments.</p><span class="go">See the work <span>→</span></span></div></a><a class="sk rv" href="skills/gmb-seo-blog.html"><div class="sk-img"><img src="media/skills/gmb-10.webp" alt=""></div><div class="sk-body"><span class="lbl">Local SEO</span><h3>GMB Optimization &amp; SEO Blog Formatting</h3><p>Completing a Google Business Profile and restructuring a website for local search, for Clozetivity of Raleigh-Durham.</p><span class="go">See the work <span>→</span></span></div></a><a class="sk rv" href="skills/gohighlevel-setup.html"><div class="sk-img"><img src="media/skills/ghl-01.webp" alt=""></div><div class="sk-body"><span class="lbl">Funnels &amp; automation</span><h3>GoHighLevel Website Setup &amp; Automation</h3><p>Websites, lead capture forms and booking calendars built in GoHighLevel so leads get captured and booked automatically.</p><span class="go">See the work <span>→</span></span></div></a><a class="sk rv" href="skills/blog-redesign.html"><div class="sk-img"><img src="media/skills/blog-02.webp" alt=""></div><div class="sk-body"><span class="lbl">Web design</span><h3>Blog Page Redesign</h3><p>Turning a cluttered blog into a clean, card-based page people actually want to read.</p><span class="go">See the work <span>→</span></span></div></a></div>
+</section>
+<section class="card cta dk-sec" style="min-height:0;padding:56px;grid-template-columns:1fr auto;align-items:center">
+  <div><h2 class="disp rv" style="font-size:clamp(40px,5vw,72px)">Like what you see?</h2><p class="rv d1" style="color:#a9a9a9;margin-top:12px;font-size:16px">See the results behind the work in my <a href="./#work" style="color:#fff;border-bottom:1px solid #fff">case studies</a>, or book a quick call.</p></div>
+  <div class="btns rv d2" style="margin:0"><a class="btn btn-silver" href="https://cal.com/ninovativesmm/15min" target="_blank" rel="noopener">GET STARTED NOW</a></div>
+</section>
+<footer><span>© 2026 Niño France Peralta</span><span><a href="./">Home</a> · <a href="https://www.instagram.com/social_nino15/" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:peraltanino15@gmail.com">Email</a></span></footer>
+</div>
+<script>const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const nav=document.getElementById('nav');
+document.getElementById('burger').addEventListener('click',()=>nav.classList.toggle('open'));
+const darkSecs=[...document.querySelectorAll('.dk-sec,.res,.next .dk')];
+const onScroll=()=>{const y=nav.getBoundingClientRect().bottom;nav.classList.toggle('scrolled',darkSecs.some(sec=>{const r=sec.getBoundingClientRect();return r.top<y&&r.bottom>y-20}))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const vm=document.createElement('div');vm.className='vm';vm.innerHTML='<button class="x" aria-label="Close">✕</button><video controls playsinline></video>';document.body.appendChild(vm);
+const mv=vm.querySelector('video');const closeV=()=>{mv.pause();mv.removeAttribute('src');mv.load();vm.classList.remove('on')};
+vm.addEventListener('click',ev=>{if(ev.target!==mv)closeV()});addEventListener('keydown',ev=>{if(ev.key==='Escape'){closeV();lb.classList.remove('on')}});
+const fine=matchMedia('(hover:hover)').matches;
+document.querySelectorAll('.phone').forEach(p=>{const v=p.querySelector('video');
+  if(fine){p.addEventListener('mouseenter',()=>{if(!v.src)v.src=p.dataset.src;v.currentTime=0;v.play().then(()=>p.classList.add('hov')).catch(()=>{})});
+  p.addEventListener('mouseleave',()=>{v.pause();p.classList.remove('hov')})}
+  p.addEventListener('click',()=>{v.pause();p.classList.remove('hov');mv.src=p.dataset.src;vm.classList.add('on');mv.play().catch(()=>{})})});
+const lb=document.createElement('div');lb.className='lb';lb.innerHTML='<img alt="">';document.body.appendChild(lb);
+document.querySelectorAll('[data-zoom]').forEach(f=>f.addEventListener('click',()=>{lb.querySelector('img').src=f.dataset.zoom;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));</script>
+</body></html>
