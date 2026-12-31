@@ -67,6 +67,26 @@
  .key{grid-template-columns:1fr;gap:0}.key .q{font-size:80px}
  .next a{padding:28px 24px}
 }
+
+.proof{padding:48px}
+.proof h2{font-size:clamp(34px,4vw,58px);color:#222}
+.proof .sub{color:#555;font-size:16px;margin:8px 0 34px;max-width:640px}
+.prow{margin-top:34px}
+.prow h3{font-family:Outfit;font-weight:500;font-size:22px;margin-bottom:14px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pgrid.one{grid-template-columns:1fr}
+.pgrid.three{grid-template-columns:repeat(3,1fr)}
+.shot{background:#fff;border-radius:24px;padding:14px;cursor:zoom-in;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;display:flex;flex-direction:column;gap:12px}
+.shot:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.12)}
+.shot .im{border-radius:14px;overflow:hidden;background:#f4f4f4;display:flex;align-items:center;justify-content:center;flex:1}
+.shot img{width:100%;height:auto;display:block}
+.shot .cap{display:flex;align-items:center;gap:10px;font-size:14px;color:#555}
+.shot .cap b{font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:#e6e6e6;color:#333;font-weight:600}
+.shot.after .cap b{background:#141414;color:#fff}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:999;padding:30px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:min(1300px,96vw);max-height:90vh;border-radius:14px;background:#fff}
+@media(max-width:760px){.proof{padding:30px 22px}.pgrid,.pgrid.three{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -96,6 +116,7 @@
   <section class="card blk"><h2 class="disp rv">What I did</h2><div class="steps"><div class="step rv"><div><h3>Research</h3><p>Studied what already performed well in home inspection content.</p></div></div><div class="step rv"><div><h3>Content direction</h3><p>Told the team which types of content, topics and findings to show or talk about.</p></div></div><div class="step rv"><div><h3>Editing</h3><p>Edited each video with a hook in the first 3 seconds and a style matched to the brand.</p></div></div><div class="step rv"><div><h3>Posting</h3><p>Posted on Instagram and Facebook at low volume, with every post planned instead of posting for the sake of it.</p></div></div><div class="step rv"><div><h3>Data review</h3><p>Checked what worked and made more of it.</p></div></div></div></section>
 </div>
 <section class="card res"><h2 class="disp rv">The results</h2><div class="rtable"><div class="rrow rhead"><span>Metric</span><span style="text-align:right">Before</span><span></span><span>After</span></div><div class="rrow rv"><span class="k">Total IG + FB views</span><span class="b">6K</span><span class="ar">→</span><span class="a">213K</span></div><div class="rrow rv"><span class="k">Facebook views</span><span class="b">4,489</span><span class="ar">→</span><span class="a">183,721</span></div><div class="rrow rv"><span class="k">Instagram views</span><span class="b">1,603</span><span class="ar">→</span><span class="a">29,288</span></div><div class="rrow rv"><span class="k">People reached on Facebook</span><span class="b">475</span><span class="ar">→</span><span class="a">113,433</span></div><div class="rrow rv"><span class="k">People reached on Instagram</span><span class="b">337</span><span class="ar">→</span><span class="a">19.2K</span></div><div class="rrow rv"><span class="k">Facebook watch time</span><span class="b">21 min</span><span class="ar">→</span><span class="a">17 days</span></div><div class="rrow rv"><span class="k">Content interactions</span><span class="b">145</span><span class="ar">→</span><span class="a">1,112</span></div></div><div class="notes rv"><p>Before: January – June 2026 (6 months). After: July – September 2026 (3 months).</p><p>Interactions = likes, comments, shares and saves.</p></div></section>
+<section class="card proof"><h2 class="disp rv">The proof</h2><p class="sub rv d1">Screenshots straight from Meta Business Suite. Tap any image to see it full size.</p><div class="prow"><h3 class="rv">Facebook views</h3><div class="pgrid"><figure class="shot rv"><div class="im"><img src="../media/proof/new-facebook-before.webp" alt="Facebook content overview, January to June 2026: 4,489 views" loading="lazy"></div><figcaption class="cap"><b>Before</b><span>Jan – Jun 2026</span></figcaption></figure><figure class="shot rv after"><div class="im"><img src="../media/proof/new-facebook-after.webp" alt="Facebook content overview, July to September 2026: 183,721 views" loading="lazy"></div><figcaption class="cap"><b>After</b><span>Jul – Sep 2026</span></figcaption></figure></div></div><div class="prow"><h3 class="rv">Instagram views</h3><div class="pgrid"><figure class="shot rv"><div class="im"><img src="../media/proof/new-instagram-before.webp" alt="Instagram content overview, January to June 2026: 1,603 views" loading="lazy"></div><figcaption class="cap"><b>Before</b><span>Jan – Jun 2026</span></figcaption></figure><figure class="shot rv after"><div class="im"><img src="../media/proof/new-instagram-after.webp" alt="Instagram content overview, July to September 2026: 29,288 views" loading="lazy"></div><figcaption class="cap"><b>After</b><span>Jul – Sep 2026</span></figcaption></figure></div></div></section>
 <section class="card key rv"><div class="q">“</div><p>Low volume, high intent. Fewer posts, each one planned around a hook and a real finding, beat posting more often with no direction.</p></section>
 <div class="next">
   <a class="card" href="faceless-tiktok.html"><div><small>Next case study</small><b>From 196 to 270K views in 28 days</b></div><span class="arrow">→</span></a>
@@ -112,5 +133,7 @@ const darkSecs=[...document.querySelectorAll('.res,.next .dk')];
 const onScroll=()=>{const y=nav.getBoundingClientRect().bottom;nav.classList.toggle('scrolled',darkSecs.some(sec=>{const r=sec.getBoundingClientRect();return r.top<y&&r.bottom>y-20}))};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 </script>
+<div class="lb" id="lb"><img alt=""></div>
+<script>(()=>{const lb=document.getElementById('lb'),im=lb.querySelector('img');document.querySelectorAll('.shot').forEach(s=>s.addEventListener('click',()=>{const i=s.querySelector('img');im.src=i.src;im.alt=i.alt;lb.classList.add('on')}));lb.addEventListener('click',()=>lb.classList.remove('on'));addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')})})();</script>
 </body>
 </html>

@@ -67,6 +67,26 @@
  .key{grid-template-columns:1fr;gap:0}.key .q{font-size:80px}
  .next a{padding:28px 24px}
 }
+
+.proof{padding:48px}
+.proof h2{font-size:clamp(34px,4vw,58px);color:#222}
+.proof .sub{color:#555;font-size:16px;margin:8px 0 34px;max-width:640px}
+.prow{margin-top:34px}
+.prow h3{font-family:Outfit;font-weight:500;font-size:22px;margin-bottom:14px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pgrid.one{grid-template-columns:1fr}
+.pgrid.three{grid-template-columns:repeat(3,1fr)}
+.shot{background:#fff;border-radius:24px;padding:14px;cursor:zoom-in;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;display:flex;flex-direction:column;gap:12px}
+.shot:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.12)}
+.shot .im{border-radius:14px;overflow:hidden;background:#f4f4f4;display:flex;align-items:center;justify-content:center;flex:1}
+.shot img{width:100%;height:auto;display:block}
+.shot .cap{display:flex;align-items:center;gap:10px;font-size:14px;color:#555}
+.shot .cap b{font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:#e6e6e6;color:#333;font-weight:600}
+.shot.after .cap b{background:#141414;color:#fff}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:999;padding:30px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:min(1300px,96vw);max-height:90vh;border-radius:14px;background:#fff}
+@media(max-width:760px){.proof{padding:30px 22px}.pgrid,.pgrid.three{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -96,6 +116,7 @@
   <section class="card blk"><h2 class="disp rv">What I did</h2><div class="steps"><div class="step rv"><div><h3>Community-based content</h3><p>Built the campaign around community and conversation, not hard selling: posts that started discussions and answered real questions.</p></div></div><div class="step rv"><div><h3>Conversation-led selling</h3><p>Used the comments and DMs as the sales channel, guiding interested people one conversation at a time.</p></div></div><div class="step rv"><div><h3>ManyChat automation</h3><p>Built ManyChat automations to answer common inquiries instantly, cut down manual replies, and guide people to checkout.</p></div></div></div></section>
 </div>
 <section class="card res"><h2 class="disp rv">The results</h2><div class="rtable"><div class="rrow rhead"><span>Metric</span><span style="text-align:right">Before</span><span></span><span>After</span></div><div class="rrow rv"><span class="k">Orders</span><span class="b">0</span><span class="ar">→</span><span class="a">62</span></div><div class="rrow rv"><span class="k">Month-over-month sales</span><span class="b">–</span><span class="ar">→</span><span class="a">+148%</span></div><div class="rrow rv"><span class="k">Ad spend</span><span class="b">$0</span><span class="ar">→</span><span class="a">$0</span></div></div><div class="notes rv"><p>All orders came from organic Facebook content and automated DM conversations.</p></div></section>
+<section class="card proof"><h2 class="disp rv">The proof</h2><p class="sub rv d1">Screenshots straight from Meta Business Suite. Tap any image to see it full size.</p><div class="prow"><h3 class="rv">Sales from conversations</h3><div class="pgrid one"><figure class="shot rv"><div class="im"><img src="../media/proof/fb-orders.webp" alt="Meta Business Suite outcomes, November 2024: 62 orders created, $381.4 approximate earnings, 0 paid" loading="lazy"></div><figcaption class="cap"><span>62 orders in November, all organic, $0 paid</span></figcaption></figure></div></div><div class="prow"><h3 class="rv">Reach</h3><div class="pgrid one"><figure class="shot rv"><div class="im"><img src="../media/proof/fb-content-overview.webp" alt="Facebook content overview: 911.6K views, all from organic" loading="lazy"></div><figcaption class="cap"><span>911.6K views, 0 from ads</span></figcaption></figure></div></div><div class="prow"><h3 class="rv">Post results</h3><div class="pgrid "><figure class="shot rv"><div class="im"><img src="../media/proof/fb-post-a.webp" alt="Post overview: 25,213 views, 169 interactions, 176 link clicks" loading="lazy"></div><figcaption class="cap"><span>25,213 views · 176 link clicks</span></figcaption></figure><figure class="shot rv"><div class="im"><img src="../media/proof/fb-post-b.webp" alt="Post overview: 27,871 views, 11,117 reach, 72 link clicks" loading="lazy"></div><figcaption class="cap"><span>27,871 views · 11,117 reached</span></figcaption></figure></div></div><div class="prow"><h3 class="rv">Where the sales started</h3><div class="pgrid "><figure class="shot rv"><div class="im"><img src="../media/proof/fb-post-example.webp" alt="One of the value-driven posts shared in a community group" loading="lazy"></div><figcaption class="cap"><span>A value-first post in a niche group</span></figcaption></figure><figure class="shot rv"><div class="im"><img src="../media/proof/fb-inbox.webp" alt="Messenger inbox with buyer inquiries" loading="lazy"></div><figcaption class="cap"><span>The questions that turned into DMs and orders</span></figcaption></figure></div></div></section>
 <section class="card key rv"><div class="q">“</div><p>Organic reach sells when the content starts conversations and the follow-up is instant. Automation handled the speed, the content handled the trust.</p></section>
 <div class="next">
   <a class="card" href="home-inspection-established.html"><div><small>Next case study</small><b>From 51K to 11.4M views in 4 months</b></div><span class="arrow">→</span></a>
@@ -112,5 +133,7 @@ const darkSecs=[...document.querySelectorAll('.res,.next .dk')];
 const onScroll=()=>{const y=nav.getBoundingClientRect().bottom;nav.classList.toggle('scrolled',darkSecs.some(sec=>{const r=sec.getBoundingClientRect();return r.top<y&&r.bottom>y-20}))};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 </script>
+<div class="lb" id="lb"><img alt=""></div>
+<script>(()=>{const lb=document.getElementById('lb'),im=lb.querySelector('img');document.querySelectorAll('.shot').forEach(s=>s.addEventListener('click',()=>{const i=s.querySelector('img');im.src=i.src;im.alt=i.alt;lb.classList.add('on')}));lb.addEventListener('click',()=>lb.classList.remove('on'));addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')})})();</script>
 </body>
 </html>
